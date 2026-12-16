@@ -7,16 +7,20 @@ import booksData from './data/books.json'
 const books = ref(booksData)
 const search = ref('')
 const genre = ref('')
+const sort = ref('')
 
 const genres = computed(() => [...new Set(books.value.map((book) => book.genre))].sort())
 
 const filteredBooks = computed(() => {
   const query = search.value.trim().toLowerCase()
-  return books.value.filter(
+  const result = books.value.filter(
     (book) =>
       (!genre.value || book.genre === genre.value) &&
       (book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query)),
   )
+  if (sort.value === 'asc') result.sort((a, b) => a.price - b.price)
+  if (sort.value === 'desc') result.sort((a, b) => b.price - a.price)
+  return result
 })
 </script>
 
@@ -30,13 +34,20 @@ const filteredBooks = computed(() => {
   <main class="container py-4">
     <h1 class="h3 mb-4">Book catalog</h1>
     <div class="row g-2 mb-4">
-      <div class="col-12 col-md-8">
+      <div class="col-12 col-md-6">
         <SearchBar v-model="search" />
       </div>
-      <div class="col-12 col-md-4">
+      <div class="col-12 col-sm-6 col-md-3">
         <select v-model="genre" class="form-select" aria-label="Filter by genre">
           <option value="">All genres</option>
           <option v-for="option in genres" :key="option">{{ option }}</option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3">
+        <select v-model="sort" class="form-select" aria-label="Sort by price">
+          <option value="">Default order</option>
+          <option value="asc">Price: low to high</option>
+          <option value="desc">Price: high to low</option>
         </select>
       </div>
     </div>
