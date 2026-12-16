@@ -8,6 +8,15 @@ const books = ref(booksData)
 const search = ref('')
 const genre = ref('')
 const sort = ref('')
+const cart = ref([])
+
+const cartCount = computed(() => cart.value.reduce((total, item) => total + item.quantity, 0))
+
+function addToCart(book) {
+  const item = cart.value.find((item) => item.id === book.id)
+  if (item) item.quantity++
+  else cart.value.push({ ...book, quantity: 1 })
+}
 
 const genres = computed(() => [...new Set(books.value.map((book) => book.genre))].sort())
 
@@ -28,6 +37,9 @@ const filteredBooks = computed(() => {
   <nav class="navbar bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand mb-0 h1">Bookstore</span>
+      <span class="navbar-text">
+        Cart <span class="badge text-bg-primary">{{ cartCount }}</span>
+      </span>
     </div>
   </nav>
 
@@ -51,6 +63,6 @@ const filteredBooks = computed(() => {
         </select>
       </div>
     </div>
-    <BookList :books="filteredBooks" />
+    <BookList :books="filteredBooks" @add-to-cart="addToCart" />
   </main>
 </template>
