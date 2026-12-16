@@ -1,9 +1,20 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import BookList from './components/BookList.vue'
+import SearchBar from './components/SearchBar.vue'
 import booksData from './data/books.json'
 
 const books = ref(booksData)
+const search = ref('')
+
+const filteredBooks = computed(() => {
+  const query = search.value.trim().toLowerCase()
+  return books.value.filter(
+    (book) =>
+      book.title.toLowerCase().includes(query) ||
+      book.author.toLowerCase().includes(query),
+  )
+})
 </script>
 
 <template>
@@ -15,6 +26,7 @@ const books = ref(booksData)
 
   <main class="container py-4">
     <h1 class="h3 mb-4">Book catalog</h1>
-    <BookList :books="books" />
+    <SearchBar v-model="search" class="mb-4" />
+    <BookList :books="filteredBooks" />
   </main>
 </template>
