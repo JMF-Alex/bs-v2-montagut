@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import BookList from './components/BookList.vue'
+import Cart from './components/Cart.vue'
 import SearchBar from './components/SearchBar.vue'
 import booksData from './data/books.json'
 
@@ -16,6 +17,16 @@ function addToCart(book) {
   const item = cart.value.find((item) => item.id === book.id)
   if (item) item.quantity++
   else cart.value.push({ ...book, quantity: 1 })
+}
+
+function increase(id) {
+  cart.value.find((item) => item.id === id).quantity++
+}
+
+function decrease(id) {
+  const item = cart.value.find((item) => item.id === id)
+  if (item.quantity > 1) item.quantity--
+  else cart.value = cart.value.filter((item) => item.id !== id)
 }
 
 const genres = computed(() => [...new Set(books.value.map((book) => book.genre))].sort())
@@ -37,9 +48,15 @@ const filteredBooks = computed(() => {
   <nav class="navbar bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
       <span class="navbar-brand mb-0 h1">Bookstore</span>
-      <span class="navbar-text">
+      <button
+        type="button"
+        class="btn btn-outline-light"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#cart"
+        aria-controls="cart"
+      >
         Cart <span class="badge text-bg-primary">{{ cartCount }}</span>
-      </span>
+      </button>
     </div>
   </nav>
 
@@ -65,4 +82,6 @@ const filteredBooks = computed(() => {
     </div>
     <BookList :books="filteredBooks" @add-to-cart="addToCart" />
   </main>
+
+  <Cart :items="cart" @increase="increase" @decrease="decrease" />
 </template>
