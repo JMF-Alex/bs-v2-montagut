@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import BookList from './components/BookList.vue'
 import Cart from './components/Cart.vue'
 import SearchBar from './components/SearchBar.vue'
@@ -9,7 +9,31 @@ const books = ref(booksData)
 const search = ref('')
 const genre = ref('')
 const sort = ref('')
-const cart = ref([])
+const cart = ref(loadCart())
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('cart')) ?? []
+    return saved.flatMap(({ id, quantity }) => {
+      const book = booksData.find((book) => book.id === id)
+      return book && Number.isInteger(quantity) && quantity > 0 ? [{ ...book, quantity }] : []
+    })
+  } catch {
+    return []
+  }
+}
+
+watch(
+  cart,
+  (items) => {
+    try {
+      localStorage.setItem('cart', JSON.stringify(items.map(({ id, quantity }) => ({ id, quantity }))))
+    } catch {
+      return
+    }
+  },
+  { deep: true },
+)
 
 const cartCount = computed(() => cart.value.reduce((total, item) => total + item.quantity, 0))
 
