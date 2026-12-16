@@ -1,0 +1,20 @@
+[
+  { "id": 1, "title": "1984", "author": "George Orwell", "genre": "Science Fiction", "price": 9.95 },
+  { "id": 2, "title": "Dune", "author": "Frank Herbert", "genre": "Science Fiction", "price": 12.5 },
+  { "id": 3, "title": "Fahrenheit 451", "author": "Ray Bradbury", "genre": "Science Fiction", "price": 8.75 },
+  { "id": 4, "title": "Brave New World", "author": "Aldous Huxley", "genre": "Science Fiction", "price": 10.2 },
+  { "id": 5, "title": "The Hobbit", "author": "J.R.R. Tolkien", "genre": "Fantasy", "price": 11.9 },
+  { "id": 6, "title": "A Game of Thrones", "author": "George R.R. Martin", "genre": "Fantasy", "price": 14.95 },
+  { "id": 7, "title": "A Wizard of Earthsea", "author": "Ursula K. Le Guin", "genre": "Fantasy", "price": 9.5 },
+  { "id": 8, "title": "The Name of the Wind", "author": "Patrick Rothfuss", "genre": "Fantasy", "price": 13.75 },
+  { "id": 9, "title": "Murder on the Orient Express", "author": "Agatha Christie", "genre": "Mystery", "price": 8.95 },
+  { "id": 10, "title": "The Hound of the Baskervilles", "author": "Arthur Conan Doyle", "genre": "Mystery", "price": 7.5 },
+  { "id": 11, "title": "The Name of the Rose", "author": "Umberto Eco", "genre": "Mystery", "price": 12.95 },
+  { "id": 12, "title": "Pride and Prejudice", "author": "Jane Austen", "genre": "Classic", "price": 6.95 },
+  { "id": 13, "title": "Don Quixote", "author": "Miguel de Cervantes", "genre": "Classic", "price": 15.5 },
+  { "id": 14, "title": "Moby-Dick", "author": "Herman Melville", "genre": "Classic", "price": 10.95 },
+  { "id": 15, "title": "Dracula", "author": "Bram Stoker", "genre": "Horror", "price": 7.95 },
+  { "id": 16, "title": "Frankenstein", "author": "Mary Shelley", "genre": "Horror", "price": 6.5 },
+  { "id": 17, "title": "The Shining", "author": "Stephen King", "genre": "Horror", "price": 11.5 },
+  { "id": 18, "title": "The Haunting of Hill House", "author": "Shirley Jackson", "genre": "Horror", "price": 9.25 }
+]
