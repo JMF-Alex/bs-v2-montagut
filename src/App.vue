@@ -66,6 +66,19 @@ const filteredBooks = computed(() => {
   if (sort.value === 'desc') result.sort((a, b) => b.price - a.price)
   return result
 })
+
+const perPage = 8
+const page = ref(1)
+
+const totalPages = computed(() => Math.ceil(filteredBooks.value.length / perPage))
+
+const paginatedBooks = computed(() =>
+  filteredBooks.value.slice((page.value - 1) * perPage, page.value * perPage),
+)
+
+watch([search, genre, sort], () => {
+  page.value = 1
+})
 </script>
 
 <template>
@@ -104,7 +117,31 @@ const filteredBooks = computed(() => {
         </select>
       </div>
     </div>
-    <BookList :books="filteredBooks" @add-to-cart="addToCart" />
+    <BookList :books="paginatedBooks" @add-to-cart="addToCart" />
+    <nav v-if="totalPages > 1" class="mt-4" aria-label="Catalog pages">
+      <ul class="pagination justify-content-center mb-0">
+        <li class="page-item" :class="{ disabled: page === 1 }">
+          <button type="button" class="page-link" :disabled="page === 1" @click="page--">
+            Previous
+          </button>
+        </li>
+        <li v-for="n in totalPages" :key="n" class="page-item" :class="{ active: n === page }">
+          <button
+            type="button"
+            class="page-link"
+            :aria-current="n === page ? 'page' : undefined"
+            @click="page = n"
+          >
+            {{ n }}
+          </button>
+        </li>
+        <li class="page-item" :class="{ disabled: page === totalPages }">
+          <button type="button" class="page-link" :disabled="page === totalPages" @click="page++">
+            Next
+          </button>
+        </li>
+      </ul>
+    </nav>
   </main>
 
   <Cart :items="cart" @increase="increase" @decrease="decrease" />
