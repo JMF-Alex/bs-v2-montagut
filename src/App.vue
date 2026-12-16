@@ -119,7 +119,7 @@ watch([search, genre, sort], () => {
     </div>
     <BookList :books="paginatedBooks" @add-to-cart="addToCart" />
     <nav v-if="totalPages > 1" class="mt-4" aria-label="Catalog pages">
-      <ul class="pagination justify-content-center mb-0">
+      <ul class="pagination flex-wrap justify-content-center mb-0">
         <li class="page-item" :class="{ disabled: page === 1 }">
           <button type="button" class="page-link" :disabled="page === 1" @click="page--">
             Previous
